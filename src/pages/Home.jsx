@@ -43,6 +43,8 @@ const photos = [
   { side: 'left', aspect: '2/3', src: BASE + 'images/home-09.jpg', caption: 'People in Nemi, Street Photography' },
   { side: 'right', aspect: '2/3', src: BASE + 'images/home-10.jpg' },
   { side: 'left', aspect: '2/3', src: BASE + 'images/home-11.jpg' },
+  { side: 'right', aspect: '2/3', src: BASE + 'images/home-12.jpg', caption: 'Two kids in Viterbo, Street Photography' },
+  { side: 'left', aspect: '1563/2539', src: BASE + 'images/home-13.jpg' },
 ]
 
 function Photo({ p }) {
