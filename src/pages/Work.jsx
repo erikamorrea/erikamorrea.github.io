@@ -17,7 +17,7 @@ const BASE = import.meta.env.BASE_URL
 // Smartphones only: the hero alternates between these two vertical photos with a cross-fade
 const PHONE_QUERY = '(max-width: 600px)'
 const PHONE_SLIDES = [`${BASE}images/hero-mobile.jpg`, `${BASE}images/home-12.jpg`]
-const SLIDE_EVERY_MS = 5000
+const SLIDE_EVERY_MS = 6000
 
 function useMediaQuery(query) {
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches)

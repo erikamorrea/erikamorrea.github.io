@@ -100,7 +100,8 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
-    transition: opacity 1.6s ease-in-out;
+    /* long, soft fade: the photo slowly emerges rather than switching */
+    transition: opacity 2.8s cubic-bezier(0.45, 0, 0.25, 1);
   }
 }
 
