@@ -45,7 +45,6 @@ const photos = [
   { side: 'left', aspect: '2/3', src: BASE + 'images/home-11.jpg' },
   { side: 'right', aspect: '2/3', src: BASE + 'images/home-12.jpg', caption: 'Two kids in Viterbo, Street Photography' },
   { side: 'left', aspect: '1563/2539', src: BASE + 'images/home-13.jpg' },
-  { side: 'right', aspect: '3/2', src: BASE + 'images/home-14.jpg' },
 ]
 
 function Photo({ p }) {
