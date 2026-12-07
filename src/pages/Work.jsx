@@ -37,7 +37,7 @@ function Hero({ loaded, onLoaded }) {
         style={{ visibility: loaded ? 'visible' : 'hidden' }}
       >
         {/* Smartphones only (up to 600px wide) get the vertical photo; tablets and computers the landscape one */}
-        <source media="(max-width: 600px)" srcSet={`${BASE}images/hero-mobile.jpg`} />
+        <source media="(max-width: 600px)" srcSet={`${BASE}images/hero-mobile-vicolo.jpg`} />
         <motion.img
           ref={imgRef}
           src={`${BASE}images/hero.jpg`}
