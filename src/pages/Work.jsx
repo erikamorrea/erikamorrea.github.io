@@ -55,6 +55,8 @@ function Hero({ loaded, onLoaded }) {
 // Grid photos in order. `pos` = which part stays visible in the square crop, so subjects aren't cut off.
 // `ar` = width / height of the original, used to show the whole photo on hover.
 const gridPhotos = [
+  { src: BASE + 'images/grid/grid-24.jpg', pos: 'center 62%', ar: 0.666 },
+  { src: BASE + 'images/grid/grid-25.jpg', pos: 'center 72%', ar: 0.616 },
   { src: BASE + 'images/grid/grid-01.jpg', pos: 'center 45%', ar: 0.667 },
   { src: BASE + 'images/grid/grid-02.jpg', pos: '45% center', ar: 1.501 },
   { src: BASE + 'images/grid/grid-03.jpg', pos: 'center 50%', ar: 0.667 },
