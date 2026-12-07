@@ -36,8 +36,8 @@ function Hero({ loaded, onLoaded }) {
         className={styles.heroPicture}
         style={{ visibility: loaded ? 'visible' : 'hidden' }}
       >
-        {/* On phones show the original vertical photo instead of the landscape crop */}
-        <source media="(max-width: 768px)" srcSet={`${BASE}images/hero-mobile.jpg`} />
+        {/* Smartphones only (up to 600px wide) get the vertical photo; tablets and computers the landscape one */}
+        <source media="(max-width: 600px)" srcSet={`${BASE}images/hero-mobile.jpg`} />
         <motion.img
           ref={imgRef}
           src={`${BASE}images/hero.jpg`}

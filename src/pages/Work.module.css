@@ -78,8 +78,9 @@
   display: block;
 }
 
-@media (max-width: 768px) {
-  /* Vertical photo shown whole on phones */
+/* Smartphones only (tablets keep the landscape hero): vertical photo shown whole.
+   Keep this breakpoint in sync with the <source media> of the hero in Work.jsx */
+@media (max-width: 600px) {
   .hero {
     height: auto;
     min-height: 0;
@@ -87,10 +88,12 @@
 
   .heroImg {
     height: auto;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 1563 / 2539;
     object-position: center;
   }
+}
 
+@media (max-width: 768px) {
   /* Phones: 2 larger photos per row instead of 4 small ones */
   .grid {
     --cols: 2;
