@@ -14,6 +14,22 @@ import styles from './Work.module.css'
 // Site address prefix (e.g. /erikamorreaphotography/ on GitHub Pages), so images load from any address
 const BASE = import.meta.env.BASE_URL
 
+// Smartphones only: the hero alternates between these two vertical photos with a cross-fade
+const PHONE_QUERY = '(max-width: 600px)'
+const PHONE_SLIDES = [`${BASE}images/hero-mobile.jpg`, `${BASE}images/home-12.jpg`]
+const SLIDE_EVERY_MS = 5000
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = () => setMatches(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [query])
+  return matches
+}
+
 function Hero({ loaded, onLoaded }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({
@@ -29,6 +45,18 @@ function Hero({ loaded, onLoaded }) {
     if (imgRef.current?.complete) onLoaded()
   }, [onLoaded])
 
+  // Phone slideshow: start switching only once the second photo is ready.
+  // People who asked their device to reduce motion keep the first photo still.
+  const isPhone = useMediaQuery(PHONE_QUERY)
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const [altReady, setAltReady] = useState(false)
+  const [showAlt, setShowAlt] = useState(false)
+  useEffect(() => {
+    if (!isPhone || !altReady || !loaded || reduceMotion) return
+    const timer = setInterval(() => setShowAlt(v => !v), SLIDE_EVERY_MS)
+    return () => clearInterval(timer)
+  }, [isPhone, altReady, loaded, reduceMotion])
+
   return (
     <section ref={ref} className={styles.hero}>
       {/* Shown only once fully downloaded, so it never draws in bit by bit */}
@@ -37,7 +65,7 @@ function Hero({ loaded, onLoaded }) {
         style={{ visibility: loaded ? 'visible' : 'hidden' }}
       >
         {/* Smartphones only (up to 600px wide) get the vertical photo; tablets and computers the landscape one */}
-        <source media="(max-width: 600px)" srcSet={`${BASE}images/hero-mobile.jpg`} />
+        <source media={PHONE_QUERY} srcSet={PHONE_SLIDES[0]} />
         <motion.img
           ref={imgRef}
           src={`${BASE}images/hero.jpg`}
@@ -48,6 +76,17 @@ function Hero({ loaded, onLoaded }) {
           onLoad={onLoaded}
         />
       </picture>
+
+      {/* Second phone photo, laid over the first and cross-faded in and out */}
+      {isPhone && (
+        <motion.img
+          src={PHONE_SLIDES[1]}
+          alt=""
+          className={styles.heroAlt}
+          style={{ scale, opacity: showAlt ? opacity : 0 }}
+          onLoad={() => setAltReady(true)}
+        />
+      )}
     </section>
   )
 }
