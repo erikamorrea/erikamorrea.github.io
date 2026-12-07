@@ -78,7 +78,6 @@ const gridPhotos = [
   { src: BASE + 'images/grid/grid-19.jpg', pos: 'center 55%', ar: 0.667 },
   { src: BASE + 'images/grid/grid-20.jpg', pos: 'center 62%', ar: 0.667 },
   { src: BASE + 'images/grid/grid-21.jpg', pos: 'center 80%', ar: 0.667 },
-  { src: BASE + 'images/grid/grid-22.jpg', pos: 'center 70%', ar: 0.667 },
   { src: BASE + 'images/grid/grid-23.jpg', pos: 'center 45%', ar: 0.666 },
 ]
 
